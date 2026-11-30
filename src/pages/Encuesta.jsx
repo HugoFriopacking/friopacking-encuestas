@@ -352,14 +352,23 @@ export default function Encuesta() {
     const enviadas = Object.fromEntries(Object.entries(respuestas).filter(([id]) => !ocultas.has(id)))
     setEnviando(true)
     try {
+      // En un examen el id se genera aquí para pedir luego el puntaje a la base de datos.
+      const id = encuesta.examen ? crypto.randomUUID() : undefined
       const { error: sbError } = await supabase.from('respuestas').insert({
+        ...(id && { id }),
         encuesta_id: encuesta.id,
         encuesta_titulo: encuesta.titulo,
         respuestas: enviadas,
         enviado_en: new Date().toISOString(),
       })
       if (sbError) throw sbError
-      navigate('/gracias', { state: { titulo: encuesta.titulo, foto: foto?.n } })
+      let resultado = null
+      if (encuesta.examen) {
+        const { data, error: errNota } = await supabase.rpc('calificar_respuesta', { p_id: id })
+        if (errNota) console.error(errNota)
+        else if (data?.[0]?.total) resultado = data[0]
+      }
+      navigate('/gracias', { state: { titulo: encuesta.titulo, foto: foto?.n, resultado } })
     } catch (err) {
       setError('Error al enviar. Intenta de nuevo.')
       console.error(err)
@@ -521,8 +530,11 @@ export default function Encuesta() {
   const faltantesPagina = preguntasPagina.filter((p) => p.requerida && !preguntaRespondida(p))
 
   const numeros = {}
-  // Las preguntas filtro ("¿Interactúas con esta área?") no llevan número
-  encuesta.preguntas.filter((p) => p.tipo !== 'seccion' && !p.filtro).forEach((p, i) => { numeros[p.id] = i + 1 })
+  // Las preguntas filtro ("¿Interactúas con esta área?") no llevan número. En un examen solo se numeran
+  // las preguntas de alternativas, para que coincidan con P1–P20 de Resultados.
+  encuesta.preguntas
+    .filter((p) => p.tipo !== 'seccion' && !p.filtro && (!encuesta.examen || p.tipo === 'alternativa'))
+    .forEach((p, i) => { numeros[p.id] = i + 1 })
 
   // Para el progreso, una pregunta condicional cuenta mientras su filtro no se haya respondido en contra
   // (así el porcentaje no salta al marcar "Sí" en un área).
@@ -741,6 +753,25 @@ export default function Encuesta() {
           </div>
         )}
 
+        {/* Examen: alternativas a), b), c)... Se guarda la letra; la clave está en la base de datos, no aquí. */}
+        {pregunta.tipo === 'alternativa' && (
+          <div className="enc-options" role="radiogroup" aria-labelledby={labelId} aria-required={pregunta.requerida || undefined}>
+            {pregunta.opciones.map((op, i) => {
+              const letra = 'abcdefgh'[i]
+              const activo = respuestas[pregunta.id] === letra
+              return (
+                <label key={letra} className="enc-option enc-option-alternativa" data-selected={activo || undefined}>
+                  <input type="radio" name={pregunta.id} value={letra}
+                    checked={activo}
+                    onChange={() => handleChange(pregunta.id, letra)}
+                  />
+                  <span className="enc-option-text"><span className="enc-option-letra">{letra})</span> {op}</span>
+                </label>
+              )
+            })}
+          </div>
+        )}
+
         {pregunta.tipo === 'opcion_multiple' && (
           <div className="enc-options" role="radiogroup" aria-labelledby={labelId} aria-required={pregunta.requerida || undefined}>
             {pregunta.opciones.map((op) => {
@@ -826,7 +857,7 @@ export default function Encuesta() {
               <div className="enc-progress-bar" style={{ width: `${progreso}%` }} />
             </div>
             <span className="enc-progress-label">
-              {tieneAreas && `Área ${pagina + 1} de ${paginas.length} · `}{progreso}%
+              {tieneAreas && `${encuesta.examen ? 'Nivel' : 'Área'} ${pagina + 1} de ${paginas.length} · `}{progreso}%
             </span>
           </div>
         )}

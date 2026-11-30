@@ -432,6 +432,10 @@ select.encuesta-input {
   .enc-option:hover { border-color: var(--color-highlight); }
 }
 .enc-option-text { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--color-text); }
+.enc-option-alternativa { align-items: flex-start; }
+.enc-option-alternativa input { margin-top: 1px; }
+.enc-option-alternativa .enc-option-text { font-weight: 500; }
+.enc-option-letra { font-weight: 800; color: var(--color-heading); }
 
 .enc-sino { display: flex; gap: 10px; }
 .enc-sino-btn {

@@ -15,7 +15,7 @@ const tagColors = {
 }
 
 // Orden de aparición de los grupos por mes (más reciente primero)
-const MES_ORDEN = ['Noviembre', 'Octubre', 'Septiembre', 'Agosto', 'Julio', 'Junio']
+const MES_ORDEN = ['Diciembre', 'Noviembre', 'Octubre', 'Septiembre', 'Agosto', 'Julio', 'Junio']
 
 // Duración estimada solo visual (no viene de la base de datos): ~15s por pregunta de escala.
 function estimarDuracion(escalaCount) {
@@ -287,9 +287,12 @@ function Portada() {
                   const tag = tagColors[enc.respondedor] || tagColors.ambos
                   // Se muestran todas las preguntas (no solo las de escala) para que una encuesta sin escala
                   // no aparezca como "Próximamente"; la duración se sigue estimando con las de escala.
-                  const totalPreguntas = enc.preguntas.filter(p => p.tipo !== 'seccion' && !p.filtro).length
+                  // En los exámenes solo cuentan las preguntas de alternativas (no los datos del evaluado).
+                  const totalPreguntas = enc.examen
+                    ? enc.preguntas.filter(p => p.tipo === 'alternativa').length
+                    : enc.preguntas.filter(p => p.tipo !== 'seccion' && !p.filtro).length
                   const escalaCount = enc.preguntas.filter(p => p.tipo === 'escala').length
-                  const duracion = totalPreguntas > 0 ? estimarDuracion(Math.max(escalaCount, 1)) : null
+                  const duracion = enc.duracion || (totalPreguntas > 0 ? estimarDuracion(Math.max(escalaCount, 1)) : null)
                   return (
                     <Link key={enc.id} to={`/encuesta/${enc.id}`} style={s.cardLink} className="home-card home-card-link">
                       <div style={s.cardTop}>

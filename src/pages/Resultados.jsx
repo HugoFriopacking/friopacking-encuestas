@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import encuestas from '../encuestas/index.js'
 import { supabase } from '../lib/supabase.js'
 import { notaEn10, scaleColor } from '../lib/escalaColor.js'
+import ResultadosExamen from './ResultadosExamen.jsx'
 
 const NOMBRE_CAMPO = {
   supervisor: 'supervisores',
@@ -57,7 +58,7 @@ const RANKING_GROUPS = [
   },
 ]
 
-const MES_ORDEN = ['Noviembre', 'Octubre', 'Septiembre', 'Agosto', 'Julio', 'Junio']
+const MES_ORDEN = ['Diciembre', 'Noviembre', 'Octubre', 'Septiembre', 'Agosto', 'Julio', 'Junio']
 
 function agruparEncuestasPorMes(lista) {
   const grupos = new Map()
@@ -317,10 +318,13 @@ export default function Resultados() {
           </select>
         </div>
 
-        {loading && <p style={s.info}>Cargando resultados...</p>}
-        {error && <p style={s.errorMsg}>{error}</p>}
+        {/* Las evaluaciones técnicas se califican en la base de datos y tienen su propia vista. */}
+        {encuestaSeleccionada?.examen && <ResultadosExamen encuesta={encuestaSeleccionada} s={s} />}
 
-        {!loading && !error && (
+        {!encuestaSeleccionada?.examen && loading && <p style={s.info}>Cargando resultados...</p>}
+        {!encuestaSeleccionada?.examen && error && <p style={s.errorMsg}>{error}</p>}
+
+        {!encuestaSeleccionada?.examen && !loading && !error && (
           <>
             <div style={s.statsRow}>
               <div style={s.statCard}>
