@@ -5,7 +5,7 @@
 const encuesta = {
   id: 'tecnica-civil',
   titulo: "Evaluación Técnica | Obras Civiles, Sanitarias y Estructuras Metálicas",
-  descripcion: "Evaluación técnica del área de Ingeniería. Seleccione una sola alternativa por pregunta. Las preguntas se basan en criterios aplicados en proyectos de Friopacking (Packing de Fruta Virú – FPK-AGB, losas con fibra de acero, memorias sanitarias IS-1100/IS-1103, naves metálicas). Nota: los artículos de la NTE E.030 se citan con la numeración de la edición 2018; verificar su correspondencia en la E.030-2026. Al enviar verá su puntaje.",
+  descripcion: "Evaluación técnica del área de Ingeniería. Seleccione una sola alternativa por pregunta. Las preguntas se basan en criterios aplicados en proyectos de Friopacking (Packing de Fruta Virú – FPK-AGB, losas con fibra de acero, memorias sanitarias IS-1100/IS-1103, naves metálicas). Al enviar verá su puntaje.",
   respondedor: 'interno',
   examen: true,
   fotoObra: true,

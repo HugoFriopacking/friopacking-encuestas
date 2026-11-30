@@ -66,6 +66,16 @@ const logoHeader = (
   </picture>
 )
 
+// Fisher–Yates: orden al azar de las alternativas de un examen.
+function barajar(lista) {
+  const a = [...lista]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
 const MENSAJE_SALIR = '¿Seguro que quieres salir? Se perderán tus respuestas.'
 
 function hayRespuestas(respuestas) {
@@ -264,6 +274,13 @@ export default function Encuesta() {
   const [pendientes, setPendientes] = useState([])
   // En las encuestas de obra, una foto al azar cada vez que se abre; la pantalla final reutiliza la misma.
   const [foto] = useState(() => (encuesta && usaFotoObra(encuesta) ? fotoAleatoria() : null))
+  // Examen: cada persona ve las alternativas en otro orden (fijo mientras esté en la página, para que no
+  // cambien al volver de nivel). Se sigue guardando la letra original, así la calificación no cambia.
+  const [ordenAlternativas] = useState(() => Object.fromEntries((encuesta?.examen ? encuesta.preguntas : [])
+    .filter((p) => p.tipo === 'alternativa')
+    .map((p) => [p.id, barajar(p.opciones.map((_, i) => i))])))
+  // Examen: hora de inicio, para guardar el tiempo empleado al enviar.
+  const [inicio] = useState(() => Date.now())
 
   useEffect(() => {
     // "instant" para que el CSS global (scroll-behavior: smooth) no anime el salto entre áreas.
@@ -350,6 +367,7 @@ export default function Encuesta() {
     // No se guardan respuestas de preguntas que quedaron ocultas (p. ej. un área que luego se marcó "No")
     const ocultas = new Set(encuesta.preguntas.filter((p) => !preguntaVisible(p)).map((p) => p.id))
     const enviadas = Object.fromEntries(Object.entries(respuestas).filter(([id]) => !ocultas.has(id)))
+    if (encuesta.examen) enviadas._duracion_seg = Math.round((Date.now() - inicio) / 1000)
     setEnviando(true)
     try {
       // En un examen el id se genera aquí para pedir luego el puntaje a la base de datos.
@@ -756,8 +774,8 @@ export default function Encuesta() {
         {/* Examen: alternativas a), b), c)... Se guarda la letra; la clave está en la base de datos, no aquí. */}
         {pregunta.tipo === 'alternativa' && (
           <div className="enc-options" role="radiogroup" aria-labelledby={labelId} aria-required={pregunta.requerida || undefined}>
-            {pregunta.opciones.map((op, i) => {
-              const letra = 'abcdefgh'[i]
+            {(ordenAlternativas[pregunta.id] || pregunta.opciones.map((_, i) => i)).map((original, pos) => {
+              const letra = 'abcdefgh'[original]  // la que se guarda (orden del archivo)
               const activo = respuestas[pregunta.id] === letra
               return (
                 <label key={letra} className="enc-option enc-option-alternativa" data-selected={activo || undefined}>
@@ -765,7 +783,7 @@ export default function Encuesta() {
                     checked={activo}
                     onChange={() => handleChange(pregunta.id, letra)}
                   />
-                  <span className="enc-option-text"><span className="enc-option-letra">{letra})</span> {op}</span>
+                  <span className="enc-option-text"><span className="enc-option-letra">{'abcdefgh'[pos]})</span> {pregunta.opciones[original]}</span>
                 </label>
               )
             })}
