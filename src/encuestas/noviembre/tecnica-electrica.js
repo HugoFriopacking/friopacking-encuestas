@@ -9,10 +9,10 @@ const encuesta = {
   respondedor: 'interno',
   examen: true,
   fotoObra: true,
-  activa: false,  // se activa cuando el especialista entregue las preguntas corregidas
+  activa: true,
   duracion: '45–60 min',
-  mes: 'Diciembre',
-  publicada: '2026-12-01T09:00',  // fecha en que se subió al portal (orden en la portada)
+  mes: 'Noviembre',
+  publicada: '2026-11-30T18:00',  // fecha en que se subió al portal (orden en la portada)
   preguntas: [
     { id: 'nombre', tipo: 'texto', texto: 'Apellidos y nombres', requerida: true },
     { id: 'cargo', tipo: 'texto', texto: 'Cargo / Área', requerida: true },

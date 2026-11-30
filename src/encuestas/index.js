@@ -40,9 +40,9 @@ import ingenieriaOperacionesNoviembre from './noviembre/ingenieria-operaciones-n
 import comercialOperacionesNoviembre from './noviembre/comercial-operaciones-noviembre.js'
 import climaIngenieriaNoviembre from './noviembre/clima-ingenieria-noviembre.js'
 import grupoCapitalHumanoNoviembre from './noviembre/grupo-capital-humano-noviembre.js'
-import tecnicaRefrigeracion from './diciembre/tecnica-refrigeracion.js'
-import tecnicaCivil from './diciembre/tecnica-civil.js'
-import tecnicaElectrica from './diciembre/tecnica-electrica.js'
+import tecnicaRefrigeracion from './noviembre/tecnica-refrigeracion.js'
+import tecnicaCivil from './noviembre/tecnica-civil.js'
+import tecnicaElectrica from './noviembre/tecnica-electrica.js'
 
 // Para activar/desactivar una encuesta cambia activa: true/false en su archivo
 const encuestas = [
