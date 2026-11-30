@@ -50,7 +50,7 @@
   border-radius: 10px;
   background: none;
   color: var(--color-link);
-  font: 700 14px Manrope, sans-serif;
+  font: 700 14px var(--font-body);
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
@@ -77,7 +77,8 @@
   height: 100%;
   border-radius: 999px;
   background: var(--color-highlight);
-  transition: width 0.25s cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
 }
 .enc-progress-label {
   font-size: 12px;
@@ -140,14 +141,14 @@
   background: var(--color-highlight-soft);
   color: var(--color-highlight-text);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .enc-title {
-  font-family: Inter, sans-serif;
+  font-family: var(--font-heading);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--color-heading);
@@ -170,7 +171,7 @@
 .enc-legend-title {
   margin-bottom: 8px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -181,7 +182,7 @@
   align-items: center;
   gap: 7px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text);
 }
 .enc-legend-badge {
@@ -197,7 +198,7 @@
   border: 1px solid var(--color-border-strong);
   color: var(--color-text);
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -210,9 +211,9 @@
 }
 .enc-area-title {
   margin: 0;
-  font-family: Inter, sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -221,7 +222,7 @@
 .enc-area-desc {
   margin-top: 4px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--color-area-text);
   opacity: 0.9;
@@ -260,7 +261,7 @@
   background: var(--color-highlight-soft);
   color: var(--color-highlight-text);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .enc-q-label {
@@ -269,11 +270,11 @@
   line-height: 1.45;
   color: var(--color-text);
 }
-.enc-req { color: var(--color-required); font-weight: 900; }
+.enc-req { color: var(--color-required); font-weight: 700; }
 .enc-q-note {
   margin: -6px 0 14px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--color-text-muted);
 }
@@ -308,7 +309,7 @@
   border-radius: 12px;
   background: var(--color-surface);
   color: var(--color-text);
-  font: 800 16px Manrope, sans-serif;
+  font: 700 16px var(--font-body);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -347,7 +348,7 @@
   gap: 12px;
   margin-top: 10px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   color: var(--color-text-muted);
 }
@@ -389,7 +390,7 @@
   border-radius: 12px;
   background: var(--color-surface-muted);
   color: var(--color-text);
-  font: 600 15px Manrope, sans-serif;
+  font: 500 15px var(--font-body);
   -webkit-appearance: none;
   appearance: none;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
@@ -431,11 +432,11 @@ select.encuesta-input {
 @media (hover: hover) {
   .enc-option:hover { border-color: var(--color-highlight); }
 }
-.enc-option-text { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--color-text); }
+.enc-option-text { font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--color-text); }
 .enc-option-alternativa { align-items: flex-start; }
 .enc-option-alternativa input { margin-top: 1px; }
 .enc-option-alternativa .enc-option-text { font-weight: 500; }
-.enc-option-letra { font-weight: 800; color: var(--color-heading); }
+.enc-option-letra { font-weight: 700; color: var(--color-heading); }
 
 .enc-sino { display: flex; gap: 10px; }
 .enc-sino-btn {
@@ -449,7 +450,7 @@ select.encuesta-input {
   border-radius: 12px;
   background: var(--color-surface);
   color: var(--color-text);
-  font: 800 15px Manrope, sans-serif;
+  font: 700 15px var(--font-body);
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
 }
@@ -473,10 +474,10 @@ select.encuesta-input {
   border: 1.5px solid var(--color-error-border);
   color: var(--color-error-text);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
 }
-.enc-alert strong { font-size: 15px; font-weight: 800; }
+.enc-alert strong { font-size: 15px; font-weight: 700; }
 
 /* ── Navegación entre áreas ──────────────────────────────────── */
 .enc-nav { display: flex; gap: 10px; margin-top: 16px; }
@@ -484,7 +485,7 @@ select.encuesta-input {
 .enc-btn-prev {
   min-height: 52px;
   border-radius: 14px;
-  font: 800 16px Manrope, sans-serif;
+  font: 700 16px var(--font-body);
   letter-spacing: 0.01em;
 }
 .enc-btn-next { flex: 1; padding: 14px 20px; }
@@ -558,7 +559,7 @@ select.encuesta-input {
   .enc-main { padding: 24px 20px 64px; }
   .enc-intro { padding: 24px 24px; margin-bottom: 20px; }
   .enc-cover { height: 200px; margin: -24px -24px 20px; }
-  .enc-title { font-size: 26px; }
+  .enc-title { font-size: 24px; }
   .enc-q { padding: 22px 22px; }
   .enc-q-head { flex-direction: row; align-items: flex-start; gap: 12px; }
   .enc-q-num { margin-top: 1px; }

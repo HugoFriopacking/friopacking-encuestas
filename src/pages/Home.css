@@ -61,11 +61,11 @@
   position: absolute;
   inset: 0;
   /* Móvil: el texto ocupa todo el ancho, así que el velo es parejo (blanco sobre él ≥ 4.5:1) */
-  background: linear-gradient(180deg, rgba(30, 58, 95, 0.82) 0%, rgba(37, 73, 107, 0.74) 100%);
+  background: linear-gradient(180deg, rgba(10, 23, 72, 0.86) 0%, rgba(16, 34, 103, 0.78) 100%);
 }
 @media (min-width: 768px) {
   .home-hero-velo {
-    background: linear-gradient(100deg, rgba(30, 58, 95, 0.94) 0%, rgba(37, 73, 107, 0.86) 45%, rgba(55, 107, 158, 0.55) 100%);
+    background: linear-gradient(100deg, rgba(10, 23, 72, 0.95) 0%, rgba(16, 34, 103, 0.86) 45%, rgba(16, 34, 103, 0.5) 100%);
   }
 }
 @keyframes homeHeroFoto {
@@ -150,7 +150,7 @@
 
 .home-card-link:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(55, 107, 158, 0.45);
+  box-shadow: 0 0 0 3px rgba(0, 123, 223, 0.45);
 }
 
 /* Tablet */
@@ -188,7 +188,7 @@
   }
   .home-card {
     padding: 22px 20px;
-    border-radius: 18px;
+    border-radius: 20px;
   }
   .home-card-title {
     font-size: 20px;
@@ -217,7 +217,7 @@
 .home-toolbar {
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.05);
+  box-shadow: 0 2px 8px rgba(16, 34, 103, 0.05);
 }
 
 .home-toolbar-inner {
@@ -252,7 +252,7 @@
   color: var(--color-text);
   font: inherit;
   font-size: 16px;            /* 16px evita el zoom automático de iOS */
-  font-weight: 600;
+  font-weight: 500;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 .home-search-input::placeholder { color: var(--color-text-muted); font-weight: 500; }
@@ -307,7 +307,7 @@
   justify-content: center;
   gap: 6px;
   border: none;
-  border-radius: 9px;
+  border-radius: 8px;
   background: transparent;
   color: var(--color-text-muted);
   font: inherit;
@@ -322,7 +322,7 @@
 .home-seg-btn[aria-pressed="true"] {
   background: var(--color-surface);
   color: var(--color-brand-dark);
-  box-shadow: 0 1px 4px rgba(30, 41, 59, 0.14);
+  box-shadow: 0 1px 4px rgba(16, 34, 103, 0.14);
 }
 
 .home-seg-count {
@@ -332,7 +332,7 @@
   background: var(--color-border);
   color: var(--color-text-muted);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .home-seg-btn[aria-pressed="true"] .home-seg-count {
@@ -399,7 +399,7 @@
   background: none;
   color: var(--color-link);
   font: inherit;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -426,7 +426,7 @@
   max-width: 42ch;
   margin: 0 auto 18px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
@@ -440,7 +440,7 @@
   color: var(--color-on-brand);
   font: inherit;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 .home-empty-btn:focus-visible { outline: 2px solid var(--color-brand-dark); outline-offset: 2px; }

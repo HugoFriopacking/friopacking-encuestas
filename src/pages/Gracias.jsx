@@ -88,25 +88,25 @@ const s = {
   icon: {
     width: 72, height: 72,
     background: 'var(--color-highlight)',
-    color: 'var(--color-on-highlight)', borderRadius: '50%', fontSize: 30, fontWeight: 900,
+    color: 'var(--color-on-highlight)', borderRadius: '50%', fontSize: 30, fontWeight: 700,
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     boxShadow: 'var(--shadow-raised)',
   },
-  title: { fontFamily: 'Inter, sans-serif', fontSize: 24, fontWeight: 700, color: 'var(--color-heading)', marginBottom: 10, lineHeight: 1.2 },
+  title: { fontFamily: 'var(--font-heading)', fontSize: 24, fontWeight: 700, color: 'var(--color-heading)', marginBottom: 10, lineHeight: 1.2 },
   nota: {
     border: '1.5px solid var(--color-border-strong)', borderRadius: 16,
     padding: '18px 16px', marginBottom: 18,
   },
-  notaValor: { fontFamily: 'Inter, sans-serif', fontSize: 44, fontWeight: 800, lineHeight: 1 },
+  notaValor: { fontFamily: 'var(--font-heading)', fontSize: 44, fontWeight: 700, lineHeight: 1 },
   notaDe: { fontSize: 18, fontWeight: 700, color: 'var(--color-text-muted)', marginLeft: 2 },
-  notaDetalle: { color: 'var(--color-text)', fontSize: 15, fontWeight: 600, marginTop: 8 },
-  notaNivel: { fontSize: 14, fontWeight: 800, marginTop: 4, textTransform: 'uppercase', letterSpacing: '0.04em' },
-  msg: { color: 'var(--color-text-muted)', fontSize: 15, lineHeight: 1.7, marginBottom: 26, fontWeight: 600 },
+  notaDetalle: { color: 'var(--color-text)', fontSize: 15, fontWeight: 500, marginTop: 8 },
+  notaNivel: { fontSize: 14, fontWeight: 700, marginTop: 4, textTransform: 'uppercase', letterSpacing: '0.04em' },
+  msg: { color: 'var(--color-text-muted)', fontSize: 15, lineHeight: 1.7, marginBottom: 26, fontWeight: 500 },
   // Colores en Encuesta.css (.encuesta-btn-primary)
   btn: {
     borderRadius: 12,
-    padding: '16px 32px', fontSize: 16, fontWeight: 900,
-    fontFamily: 'Manrope, sans-serif', width: '100%',
+    padding: '16px 32px', fontSize: 16, fontWeight: 700,
+    fontFamily: 'var(--font-body)', width: '100%',
     minHeight: 52,
   },
 }
