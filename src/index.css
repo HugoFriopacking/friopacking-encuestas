@@ -20,7 +20,10 @@
   --fp-marino-tint-25:  #C3C8D9;
   --fp-marino-tint-45:  #949CBB;
   --fp-cian-tint-20:    #CCF5FA;
-  --fp-celeste-tint:    #F5FCFF;
+  --fp-celeste-tint:    #F6FAFD;
+  --fp-borde:           #E6E9F1;   /* borde suave (tint de marino) */
+  --fp-electrico-oscuro:#0A6BC2;   /* botones: eléctrico oscurecido, blanco 5.4:1 */
+  --fp-electrico-hover: #08589F;
   --fp-turquesa-tint:   #E7F8F5;
   --fp-turquesa-oscuro: #18786B;   /* turquesa para texto (5.2:1 sobre blanco) */
 
@@ -30,7 +33,7 @@
   --navy-mid: var(--fp-electrico);
   --teal: var(--fp-turquesa);
   --gray-50: var(--fp-celeste-tint);
-  --gray-100: var(--fp-cian-tint-20);
+  --gray-100: var(--fp-borde);
   --gray-300: var(--fp-marino-tint-25);
   --gray-900: var(--fp-marino);
   --white: #ffffff;
@@ -45,12 +48,12 @@
   --color-bg:            var(--fp-celeste-tint);   /* fondo de la página */
   --color-surface:       #FFFFFF;                  /* tarjetas */
   --color-surface-muted: var(--fp-celeste-tint);   /* campos de texto, leyenda */
-  --color-border:        var(--fp-cian-tint-20);   /* bordes y separadores (cian) */
+  --color-border:        var(--fp-borde);          /* bordes y separadores */
   --color-text:          var(--fp-marino);         /* texto principal, preguntas */
   --color-text-muted:    var(--fp-negro);          /* texto secundario: negro, según la guía */
   --color-disabled-text: var(--fp-marino-tint-45);
-  --color-brand:         var(--fp-marino);         /* botón principal */
-  --color-brand-dark:    var(--fp-marino-profundo);
+  --color-brand:         var(--fp-electrico-oscuro); /* botón principal */
+  --color-brand-dark:    var(--fp-electrico-hover);
   --color-brand-soft:    var(--fp-celeste);
   --color-on-brand:      #FFFFFF;
   --color-accent:        var(--fp-turquesa);       /* sello de marca: solo rellenos */
@@ -83,8 +86,8 @@
   --color-heading:          var(--fp-marino);
   --color-border-strong:    var(--fp-marino-tint-25);   /* borde de controles sin seleccionar */
   --color-header-bg:        rgba(255, 255, 255, 0.92);
-  --color-area-bg:          var(--fp-marino);           /* encabezado de área */
-  --color-area-text:        #FFFFFF;
+  --color-area-bg:          var(--fp-celeste);          /* encabezado de área */
+  --color-area-text:        var(--fp-marino);
   --color-highlight:        var(--fp-electrico);        /* selección, progreso, foco */
   --color-highlight-strong: var(--fp-marino);
   --color-on-highlight:     #FFFFFF;
@@ -115,17 +118,17 @@
 @media (prefers-color-scheme: dark) {
   .encuesta-page {
     color-scheme: dark;
-    --color-bg:               #081340;
-    --color-surface:          #102267;
-    --color-surface-muted:    #16297A;
-    --color-border:           #22378A;
-    --color-border-strong:    #3A50A3;
+    --color-bg:               #0B1226;
+    --color-surface:          #121B38;
+    --color-surface-muted:    #18224A;
+    --color-border:           #243056;
+    --color-border-strong:    #34416E;
     --color-text:             #FFFFFF;
-    --color-text-muted:       #C9D2EE;
-    --color-disabled-text:    #8C98C8;
+    --color-text-muted:       #B9C1D9;
+    --color-disabled-text:    #7E88A8;
     --color-heading:          #FFFFFF;
-    --color-header-bg:        rgba(8, 19, 64, 0.9);
-    --color-area-bg:          #16297A;
+    --color-header-bg:        rgba(11, 18, 38, 0.9);
+    --color-area-bg:          #18224A;
     --color-area-text:        #FFFFFF;
     --color-brand:            #39C1AD;   /* botón principal turquesa con texto marino */
     --color-brand-dark:       #5FD0BF;
@@ -141,20 +144,20 @@
     --color-accent-soft:      rgba(57, 193, 173, 0.14);
     --color-accent-glow:      rgba(57, 193, 173, 0.16);
     --color-link:             #00CFE8;
-    --color-btn-disabled-bg:  #1A2D7E;
-    --color-hero-from:        #050D30;
-    --color-hero-to:          #102267;
+    --color-btn-disabled-bg:  #1C2650;
+    --color-hero-from:        #070C1A;
+    --color-hero-to:          #121B38;
     --color-hero-glow:        rgba(0, 207, 232, 0.14);
     /* Escala en noche: del rojo al turquesa de la marca (sin verde) */
     --scale-1:  #DC2626;  --scale-1-text:  #FFFFFF;
-    --scale-2:  #EF4444;  --scale-2-text:  #081340;
-    --scale-3:  #F97316;  --scale-3-text:  #081340;
-    --scale-4:  #FB923C;  --scale-4-text:  #081340;
-    --scale-5:  #F59E0B;  --scale-5-text:  #081340;
-    --scale-6:  #EAB308;  --scale-6-text:  #081340;
-    --scale-7:  #B4C46A;  --scale-7-text:  #081340;
-    --scale-8:  #7CC5A2;  --scale-8-text:  #081340;
-    --scale-9:  #58C6A8;  --scale-9-text:  #081340;
+    --scale-2:  #EF4444;  --scale-2-text:  #0B1226;
+    --scale-3:  #F97316;  --scale-3-text:  #0B1226;
+    --scale-4:  #FB923C;  --scale-4-text:  #0B1226;
+    --scale-5:  #F59E0B;  --scale-5-text:  #0B1226;
+    --scale-6:  #EAB308;  --scale-6-text:  #0B1226;
+    --scale-7:  #B4C46A;  --scale-7-text:  #0B1226;
+    --scale-8:  #7CC5A2;  --scale-8-text:  #0B1226;
+    --scale-9:  #58C6A8;  --scale-9-text:  #0B1226;
     --scale-10: #39C1AD;  --scale-10-text: #081340;
     --color-required:         #00CFE8;
     --color-error-text:       #FCA5A5;
@@ -173,7 +176,7 @@
   }
   /* Fondo del lienzo al estirar el scroll en el celular */
   html:has(.encuesta-page),
-  html:has(.encuesta-page) body { background: #081340; }
+  html:has(.encuesta-page) body { background: #0B1226; }
 }
 
 body {

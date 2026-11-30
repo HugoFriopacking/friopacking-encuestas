@@ -16,21 +16,24 @@ colors:
   marino-tint-25: "#C3C8D9"
   marino-tint-45: "#949CBB"
   cian-tint-20: "#CCF5FA"
-  celeste-tint: "#F5FCFF"
+  celeste-tint: "#F6FAFD"
+  borde: "#E6E9F1"
+  electrico-oscuro: "#0A6BC2"
+  electrico-hover: "#08589F"
   turquesa-tint: "#E7F8F5"
   turquesa-oscuro: "#18786B"
   turquesa-claro: "#8FE3D6"
   turquesa-hover: "#5FD0BF"
   # Modo noche de la encuesta (marino invertido)
-  noche-fondo: "#081340"
-  noche-superficie: "#102267"
-  noche-superficie-2: "#16297A"
-  noche-borde: "#22378A"
-  noche-borde-fuerte: "#3A50A3"
-  noche-texto-secundario: "#C9D2EE"
-  noche-desactivado: "#8C98C8"
-  noche-btn-desactivado: "#1A2D7E"
-  noche-hero: "#050D30"
+  noche-fondo: "#0B1226"
+  noche-superficie: "#121B38"
+  noche-superficie-2: "#18224A"
+  noche-borde: "#243056"
+  noche-borde-fuerte: "#34416E"
+  noche-texto-secundario: "#B9C1D9"
+  noche-desactivado: "#7E88A8"
+  noche-btn-desactivado: "#1C2650"
+  noche-hero: "#070C1A"
   # Excepciones funcionales: errores y escala de notas (rojo → verde)
   error: "#DC2626"
   error-strong: "#B91C1C"
@@ -168,13 +171,13 @@ spacing:
   3xl: "28px"
 components:
   button-primary:
-    backgroundColor: "{colors.marino}"
+    backgroundColor: "{colors.electrico-oscuro}"
     textColor: "{colors.blanco}"
     rounded: "{rounded.field}"
     padding: "16px 32px"
     height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.marino-profundo}"
+    backgroundColor: "{colors.electrico-hover}"
   button-primary-disabled:
     backgroundColor: "{colors.marino-tint-10}"
     textColor: "{colors.marino-tint-45}"
@@ -215,11 +218,11 @@ components:
 
 Es una herramienta de trabajo, no una vitrina. La gente la abre desde el celular en obra o en la oficina, responde una evaluación y se va. Sigue la identidad visual oficial de Friopacking: blanco y celeste como base, azul marino para títulos y texto, azul eléctrico para lo interactivo, cian para líneas y turquesa como sello de marca. Las fotos de obra en las encuestas de campo dan contexto real sin competir con las preguntas.
 
-La encuesta tiene modo día y modo noche (sigue la preferencia del sistema). El modo noche es la versión invertida de la marca: fondo marino, texto blanco, acentos turquesa y cian. Inicio y Resultados son solo de día.
+La encuesta tiene modo día y modo noche (sigue la preferencia del sistema). El modo noche es la versión invertida de la marca en un azul noche apagado (sombras de marino con menos saturación): texto blanco, acentos turquesa y cian. Inicio y Resultados son solo de día.
 
 **Key Characteristics:**
-- Marino para títulos, texto y el botón principal; eléctrico para selección, progreso, foco y enlaces.
-- Tarjetas blancas con borde cian muy suave y sombra leve sobre un fondo celeste muy claro.
+- Marino para títulos y texto; eléctrico oscuro para botones; eléctrico para selección, progreso, foco y enlaces.
+- Tarjetas blancas con borde gris azulado muy suave y sombra leve sobre un fondo celeste muy claro.
 - Texto secundario en negro, como pide la guía (no gris).
 - Escala de notas del 1 al 10 en rojo → verde: excepción funcional a la paleta.
 
@@ -228,12 +231,13 @@ La encuesta tiene modo día y modo noche (sigue la preferencia del sistema). El 
 Paleta oficial de Friopacking más matices derivados de ella; solo dos excepciones funcionales: errores y la escala de notas.
 
 ### Primary
-- **Azul marino** (marino): títulos, texto principal, botón principal, encabezados y banda de cabecera.
-- **Marino profundo** (marino-profundo): estado hover del botón principal y fondo de la pantalla final.
+- **Azul marino** (marino): títulos, texto principal y bandas de cabecera (Inicio, Resultados, PIN).
+- **Marino profundo** (marino-profundo): fondo de la pantalla final.
 
 ### Secondary
 - **Azul eléctrico** (electrico): selección, barra de progreso, foco, enlaces y asterisco de obligatoria. Sobre blanco no se usa para texto corrido.
-- **Cian** (cian, cian-tint-20): bordes y separadores.
+- **Eléctrico oscuro** (electrico-oscuro, hover electrico-hover): botones principales; más liviano que el marino y con texto blanco a 5.4:1.
+- **Cian** (cian): líneas de acento puntuales. Los bordes de tarjetas y separadores usan el tint suave de marino (borde), porque el cian como borde general resultó demasiado fuerte.
 
 ### Tertiary
 - **Turquesa** (turquesa): sello de marca: punto de "disponibles", barra de las cifras de Resultados, etiqueta de Contratistas, botón principal en modo noche. Nunca texto sobre fondo claro; para eso existe turquesa-oscuro.
@@ -272,7 +276,7 @@ Una columna centrada. La encuesta llega a 736px en escritorio y usa todo el anch
 
 ## Elevation & Depth
 
-Casi plano. Las tarjetas se separan del fondo con borde cian suave y una sombra muy leve teñida de marino; las sombras más marcadas quedan para el encabezado fijo, los elementos elevados y los diálogos.
+Casi plano. Las tarjetas se separan del fondo con un borde gris azulado suave y una sombra muy leve teñida de marino; las sombras más marcadas quedan para el encabezado fijo, los elementos elevados y los diálogos.
 
 ### Shadow Vocabulary
 - **Tarjeta** (`0 2px 10px rgba(16, 34, 103, 0.06)`): tarjetas de preguntas y de Resultados.
@@ -289,7 +293,7 @@ Esquinas redondeadas y amables: controles y campos a 12px, tarjetas a 14–16px,
 
 ### Buttons
 - **Shape:** redondeado (12px), alto mínimo de 52px.
-- **Primary:** marino con texto blanco; hover marino profundo. En modo noche, turquesa con texto marino.
+- **Primary:** eléctrico oscuro con texto blanco; hover más oscuro. En modo noche, turquesa con texto marino.
 - **Disabled:** tint de marino con texto marino claro.
 
 ### Chips
@@ -298,7 +302,7 @@ Esquinas redondeadas y amables: controles y campos a 12px, tarjetas a 14–16px,
 ### Cards / Containers
 - **Corner Style:** 14–16px.
 - **Background:** blanco sobre fondo celeste muy claro.
-- **Border:** 1px cian suave.
+- **Border:** 1px gris azulado suave (borde).
 - **Internal Padding:** 18–20px.
 
 ### Inputs / Fields

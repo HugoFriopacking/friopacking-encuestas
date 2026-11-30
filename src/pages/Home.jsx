@@ -119,7 +119,7 @@ export default function Home() {
               onChange={(e) => { setPin(e.target.value); setError(false) }}
               placeholder="••••"
               maxLength={8}
-              style={{ ...s.pinInput, borderColor: error ? 'var(--color-error-text)' : 'var(--fp-cian-tint-20)' }}
+              style={{ ...s.pinInput, borderColor: error ? 'var(--color-error-text)' : 'var(--fp-borde)' }}
               autoFocus
             />
             {error && <p style={s.errorMsg}>PIN incorrecto. Intenta de nuevo.</p>}
@@ -367,7 +367,7 @@ const s = {
   },
   errorMsg: { color: 'var(--color-error-text)', fontSize: 14, fontWeight: 600, margin: '0' },
   btn: {
-    background: 'var(--fp-marino)',
+    background: 'var(--fp-electrico-oscuro)',
     color: 'white', border: 'none', borderRadius: 12,
     padding: '16px', fontSize: 16, fontWeight: 700,
     cursor: 'pointer', fontFamily: 'var(--font-body)',
@@ -414,15 +414,15 @@ const s = {
     display: 'inline-block',
   },
   mesBadge: {
-    fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'white',
+    fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--fp-marino)',
     textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap',
-    background: 'var(--fp-marino)',
+    background: 'var(--fp-celeste)', border: '1px solid var(--fp-borde)',
     borderRadius: 20,
   },
   mesCount: { fontSize: 12, color: 'var(--fp-negro)', fontWeight: 500 },
   cardLink: {
     background: 'white',
-    boxShadow: 'var(--shadow-card)', border: '1px solid var(--fp-cian-tint-20)',
+    boxShadow: 'var(--shadow-card)', border: '1px solid var(--fp-borde)',
     display: 'flex', flexDirection: 'column', cursor: 'pointer',
   },
   cardTop: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
@@ -433,7 +433,7 @@ const s = {
   cardMeta: { fontSize: 12, color: 'var(--fp-negro)', fontWeight: 500 },
   cardCta: {
     display: 'flex', alignItems: 'center', gap: 6,
-    background: 'var(--fp-marino)', color: 'white',
+    background: 'var(--fp-electrico-oscuro)', color: 'white',
     fontWeight: 600, borderRadius: 10,
   },
   footer: {

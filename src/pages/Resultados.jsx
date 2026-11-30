@@ -463,13 +463,13 @@ const s = {
   },
   empty: {
     background: 'white', borderRadius: 14, padding: '20px', textAlign: 'center',
-    color: 'var(--fp-negro)', fontSize: 14, fontWeight: 400, border: '1px solid var(--fp-cian-tint-20)',
+    color: 'var(--fp-negro)', fontSize: 14, fontWeight: 400, border: '1px solid var(--fp-borde)',
   },
 
   statsRow: { display: 'flex', gap: 12, marginBottom: 24, flexWrap: 'wrap' },
   statCard: {
     background: 'white', borderRadius: 14, padding: '18px 22px', flex: '1 1 160px',
-    boxShadow: 'var(--shadow-card)', border: '1px solid var(--fp-cian-tint-20)',
+    boxShadow: 'var(--shadow-card)', border: '1px solid var(--fp-borde)',
     borderTop: '3px solid var(--fp-turquesa)',
   },
   statValue: { fontFamily: 'var(--font-heading)', fontSize: 30, fontWeight: 700, color: 'var(--fp-marino)', lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' },
@@ -477,7 +477,7 @@ const s = {
 
   section: {
     background: 'white', borderRadius: 14, padding: '20px 18px',
-    marginBottom: 20, border: '1px solid var(--fp-cian-tint-20)',
+    marginBottom: 20, border: '1px solid var(--fp-borde)',
     boxShadow: 'var(--shadow-card)',
   },
   sectionTitle: {
@@ -506,7 +506,7 @@ const s = {
   comentarioLista: { display: 'flex', flexDirection: 'column', gap: 8 },
   comentarioCard: {
     background: 'var(--fp-celeste-tint)', borderRadius: 8, padding: '10px 12px',
-    border: '1px solid var(--fp-cian-tint-20)',
+    border: '1px solid var(--fp-borde)',
   },
   comentarioTexto: { fontSize: 13, color: 'var(--fp-negro)', fontWeight: 400, lineHeight: 1.55, fontStyle: 'italic' },
   comentarioMeta: { fontSize: 11, color: 'var(--fp-marino)', fontWeight: 600, display: 'block', marginTop: 6 },
