@@ -124,15 +124,15 @@ const encuesta = {
       id: 'p11', tipo: 'alternativa', nivel: "Intermedio", area: "Sanitarias", requerida: true,
       texto: "Según la Norma IS.020, en un pozo de absorción (pozo percolador), el área efectiva de infiltración se calcula con:",
       opciones: [
-        "Solo el área del fondo",
+        "Solo el área del fondo del pozo de absorción",
         "El área del fondo más la superficie lateral",
         "El volumen almacenado dividido entre la altura útil",
-        "Solo la superficie lateral del cilindro (fondo excluido)",
+        "Solo la superficie lateral, sin considerar el fondo",
       ],
     },
     {
       id: 'p12', tipo: 'alternativa', nivel: "Intermedio", area: "Sanitarias", requerida: true,
-      texto: "En el test de percolación (IS.020), un terreno con tiempo de descenso de 1 cm en 4 minutos se clasifica como:",
+      texto: "En el test de percolación (IS.020), un terreno con tiempo de descenso de 1 cm en 3 minutos se clasifica como:",
       opciones: [
         "Rápido",
         "Medio",
@@ -144,10 +144,10 @@ const encuesta = {
       id: 'p13', tipo: 'alternativa', nivel: "Intermedio", area: "Civil", requerida: true,
       texto: "En losas industriales sobre terreno reforzadas con fibra de acero (tipo Dramix, como en Virú y CIP Bernales), ¿qué parámetro debe especificarse para garantizar el desempeño de la fibra?",
       opciones: [
-        "Una dosificación mínima fija de 25 kg/m³",
-        "La resistencia residual a flexión (fR,j / Re,3) certificada según EN 14651",
-        "El asentamiento (slump) del concreto",
-        "El módulo de finura del agregado fino",
+        "Una dosificación fija de 25 kg/m³, sin ensayos de desempeño",
+        "La resistencia residual a flexión (fR,j) según EN 14651",
+        "El asentamiento (slump) del concreto fresco según ASTM C143",
+        "La longitud de la fibra, sin exigir ensayos de flexión",
       ],
     },
     {
@@ -176,10 +176,10 @@ const encuesta = {
       id: 'p16', tipo: 'alternativa', nivel: "Avanzado", area: "Estructuras metálicas", requerida: true,
       texto: "En la nave del Módulo A3 de Virú (OMF en X con Ω₀ = 3 y OCBF en Y con Ω₀ = 2), las combinaciones con sobrerresistencia (COM-Ω) deben aplicarse:",
       opciones: [
-        "A todos los elementos del modelo, de forma global",
-        "Solo a los elementos y conexiones para los que AISC 341-16 exige la carga sísmica amplificada por sobrerresistencia (p. ej. columnas, bases de columna)",
-        "Solo al diseño de las cimentaciones",
-        "No se aplican en sistemas OMF",
+        "A todos los elementos y conexiones del modelo, de forma global",
+        "Solo a los elementos que exige AISC 341-16 (columnas, bases)",
+        "Solo a las cimentaciones y a los pernos de anclaje de la nave",
+        "A ningún elemento: en sistemas OMF y OCBF se diseña solo con R₀",
       ],
     },
     {
