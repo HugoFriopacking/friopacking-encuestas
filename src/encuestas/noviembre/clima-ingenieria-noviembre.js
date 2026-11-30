@@ -28,7 +28,7 @@ const encuesta = {
     escala('p7', '¿Recibes de tu jefatura directa el apoyo que necesitas para realizar tu trabajo?'),
     escala('p8', '¿Tus contribuciones son reconocidas de manera justa?'),
     escala('p9', '¿Tienes oportunidades de desarrollar las capacidades que necesitas para crecer profesionalmente?'),
-    { id: 'p10', tipo: 'texto', multilinea: true, texto: '¿Qué cambiarías para mejorar tu experiencia de trabajo?', requerida: false },
+    { id: 'p10', tipo: 'texto', multilinea: true, texto: '¿Qué cambiarías para mejorar tu experiencia de trabajo?', requerida: true },
   ],
 }
 

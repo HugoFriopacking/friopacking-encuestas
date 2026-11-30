@@ -231,7 +231,9 @@ export default function Resultados() {
     if (!encuestaSeleccionada) return { totalRespuestas: 0, promedioGeneral: null, ranking: null, porPregunta: [], comentarios: [] }
 
     const preguntasEscala = encuestaSeleccionada.preguntas.filter((p) => p.tipo === 'escala')
-    const preguntasAbiertas = encuestaSeleccionada.preguntas.filter((p) => p.tipo === 'texto' && p.requerida === false)
+    // Comentarios abiertos: los textos opcionales y los de varias líneas aunque sean obligatorios
+    // (los textos obligatorios de una línea son datos como obra o supervisor, no comentarios).
+    const preguntasAbiertas = encuestaSeleccionada.preguntas.filter((p) => p.tipo === 'texto' && (p.requerida === false || p.multilinea))
 
     const porPregunta = preguntasEscala.map((p) => {
       const valores = filas.map((f) => f.respuestas?.[p.id]).filter((v) => typeof v === 'number')
