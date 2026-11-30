@@ -9,9 +9,9 @@ import './Home.css'
 const PIN_ACCESO = '2025'
 
 const tagColors = {
-  interno: { bg: 'var(--fp-celeste)', color: 'var(--fp-marino)' },
-  externo: { bg: 'var(--fp-turquesa-tint)', color: 'var(--fp-turquesa-oscuro)' },
-  ambos:   { bg: 'var(--fp-marino-tint-10)', color: 'var(--fp-marino)' },
+  interno: { bg: '#E7F1FA', color: '#376B9E' },
+  externo: { bg: '#E9F5F3', color: '#3F7A70' },
+  ambos:   { bg: '#EEF0F2', color: '#5F8FBF' },
 }
 
 // Orden de aparición de los grupos por mes (más reciente primero)
@@ -119,7 +119,7 @@ export default function Home() {
               onChange={(e) => { setPin(e.target.value); setError(false) }}
               placeholder="••••"
               maxLength={8}
-              style={{ ...s.pinInput, borderColor: error ? 'var(--color-error-text)' : 'var(--fp-borde)' }}
+              style={{ ...s.pinInput, borderColor: error ? '#dc2626' : 'var(--gray-300)' }}
               autoFocus
             />
             {error && <p style={s.errorMsg}>PIN incorrecto. Intenta de nuevo.</p>}
@@ -338,7 +338,7 @@ const s = {
   // LOGIN
   page: {
     minHeight: '100vh', minHeight: '100dvh',
-    background: 'var(--fp-marino)',
+    background: 'linear-gradient(135deg, #25496B 0%, #376B9E 60%, #5F8FBF 100%)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     padding: '24px 20px', position: 'relative', overflow: 'hidden',
     paddingTop: 'calc(24px + env(safe-area-inset-top))',
@@ -346,101 +346,101 @@ const s = {
   },
   bg: {
     position: 'absolute', inset: 0,
-    background: 'radial-gradient(ellipse at 25% 80%, rgba(0, 207, 232, 0.16) 0%, transparent 55%), radial-gradient(ellipse at 85% 10%, rgba(0, 123, 223, 0.35) 0%, transparent 60%)',
+    background: 'radial-gradient(ellipse at 30% 70%, rgba(185,222,216,0.12) 0%, transparent 60%)',
     pointerEvents: 'none',
   },
   card: {
     background: 'white', borderRadius: 20, padding: '44px 28px',
     textAlign: 'center', maxWidth: 400, width: '100%',
-    boxShadow: 'var(--shadow-dialog)', position: 'relative',
+    boxShadow: '0 24px 80px rgba(0,0,0,0.3)', position: 'relative',
   },
-  logo: { height: 40, objectFit: 'contain', marginBottom: 24, maxWidth: '100%' },
-  title: { fontFamily: 'var(--font-heading)', fontSize: 22, fontWeight: 700, color: 'var(--fp-marino)', marginBottom: 6 },
-  subtitle: { color: 'var(--fp-negro)', fontSize: 15, fontWeight: 400, marginBottom: 28 },
+  logo: { height: 40, objectFit: 'contain', marginBottom: 24, opacity: 0.85, maxWidth: '100%' },
+  title: { fontFamily: 'Inter, sans-serif', fontSize: 22, fontWeight: 700, color: '#376B9E', marginBottom: 6 },
+  subtitle: { color: '#4D6478', fontSize: 15, fontWeight: 600, marginBottom: 28 },
   form: { display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 },
   pinInput: {
     width: '100%', border: '2px solid', borderRadius: 12,
-    padding: '16px', fontSize: 24, fontFamily: 'var(--font-body)',
-    fontWeight: 700, textAlign: 'center', outline: 'none',
-    letterSpacing: '0.3em', color: 'var(--fp-marino)', background: 'var(--fp-celeste)',
+    padding: '16px', fontSize: 24, fontFamily: 'Manrope, sans-serif',
+    fontWeight: 900, textAlign: 'center', outline: 'none',
+    letterSpacing: '0.3em', color: '#376B9E', background: '#EEF1F3',
     minHeight: 56,
   },
-  errorMsg: { color: 'var(--color-error-text)', fontSize: 14, fontWeight: 600, margin: '0' },
+  errorMsg: { color: '#dc2626', fontSize: 14, fontWeight: 700, margin: '0' },
   btn: {
-    background: 'var(--fp-electrico-oscuro)',
+    background: 'linear-gradient(135deg, #376B9E 0%, #5F8FBF 100%)',
     color: 'white', border: 'none', borderRadius: 12,
-    padding: '16px', fontSize: 16, fontWeight: 700,
-    cursor: 'pointer', fontFamily: 'var(--font-body)',
-    boxShadow: 'var(--shadow-raised)', minHeight: 52,
+    padding: '16px', fontSize: 16, fontWeight: 900,
+    cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
+    boxShadow: '0 4px 16px rgba(55,107,158,0.3)', minHeight: 52,
   },
-  hint: { color: 'var(--fp-negro)', fontSize: 13, fontWeight: 400 },
+  hint: { color: '#BFC5CC', fontSize: 13, fontWeight: 600 },
 
   // HOME
-  pageLight: { minHeight: '100vh', minHeight: '100dvh', background: 'var(--fp-celeste-tint)', display: 'flex', flexDirection: 'column' },
-  header: { background: 'var(--fp-marino)', position: 'relative', overflow: 'hidden' },
+  pageLight: { minHeight: '100vh', minHeight: '100dvh', background: '#EEF1F3', display: 'flex', flexDirection: 'column' },
+  header: { background: '#376B9E', position: 'relative', overflow: 'hidden' },
   headerBg: {
     position: 'absolute', inset: 0,
-    background: 'radial-gradient(ellipse at 85% 50%, rgba(0, 123, 223, 0.3) 0%, transparent 70%)',
+    background: 'radial-gradient(ellipse at 80% 50%, rgba(185,222,216,0.12) 0%, transparent 70%)',
     pointerEvents: 'none',
   },
   headerPill: {
-    background: 'rgba(57, 193, 173, 0.16)', color: 'var(--fp-turquesa)',
-    fontSize: 11, fontWeight: 700,
+    background: 'rgba(185,222,216,0.22)', color: '#B9DED8',
+    fontSize: 11, fontWeight: 800,
     borderRadius: 20, letterSpacing: '0.08em', textTransform: 'uppercase',
-    border: '1px solid rgba(57, 193, 173, 0.45)', padding: '5px 12px',
+    border: '1px solid rgba(185,222,216,0.35)', padding: '5px 12px',
   },
   headerIniciales: {
-    color: 'rgba(255,255,255,0.85)', fontSize: 12, fontWeight: 700,
+    color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: 700,
     letterSpacing: '0.04em',
   },
   headerResultados: {
     color: 'white', fontSize: 12, fontWeight: 700,
-    background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.24)',
+    background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)',
     padding: '6px 12px', borderRadius: 20,
   },
   hero: {
-    background: 'var(--fp-marino)',
+    background: 'linear-gradient(135deg, #25496B 0%, #376B9E 50%, #5F8FBF 100%)',
   },
-  heroTitle: { fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'white', lineHeight: 1.15, letterSpacing: '-0.02em' },
-  heroSub: { color: 'rgba(255,255,255,0.88)', fontWeight: 400, maxWidth: 520, lineHeight: 1.55 },
+  heroTitle: { fontFamily: 'Inter, sans-serif', fontWeight: 700, color: 'white', lineHeight: 1.15 },
+  heroSub: { color: 'rgba(255,255,255,0.75)', fontWeight: 600, maxWidth: 520, lineHeight: 1.55 },
   heroBadge: {
     display: 'inline-flex', alignItems: 'center', gap: 8,
-    background: 'rgba(255,255,255,0.1)', color: 'white',
-    fontWeight: 600, borderRadius: 20,
-    border: '1px solid rgba(0, 207, 232, 0.4)',
+    background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.85)',
+    fontWeight: 700, borderRadius: 20,
+    border: '1px solid rgba(255,255,255,0.15)',
   },
   heroDot: {
-    width: 8, height: 8, borderRadius: '50%', background: 'var(--fp-turquesa)',
-    display: 'inline-block',
+    width: 8, height: 8, borderRadius: '50%', background: '#B9DED8',
+    display: 'inline-block', boxShadow: '0 0 8px #B9DED8',
   },
   mesBadge: {
-    fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--fp-marino)',
+    fontFamily: 'Inter, sans-serif', fontWeight: 700, color: 'white',
     textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap',
-    background: 'var(--fp-celeste)', border: '1px solid var(--fp-borde)',
+    background: 'linear-gradient(135deg, #376B9E 0%, #5F8FBF 100%)',
     borderRadius: 20,
   },
-  mesCount: { fontSize: 12, color: 'var(--fp-negro)', fontWeight: 500 },
+  mesCount: { fontSize: 12, color: '#4D6478', fontWeight: 700 },
   cardLink: {
     background: 'white',
-    boxShadow: 'var(--shadow-card)', border: '1px solid var(--fp-borde)',
+    boxShadow: '0 4px 20px rgba(55,107,158,0.10)', border: '1.5px solid rgba(55,107,158,0.07)',
     display: 'flex', flexDirection: 'column', cursor: 'pointer',
   },
   cardTop: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  cardTag: { fontSize: 11, fontWeight: 600, padding: '4px 10px', borderRadius: 20 },
-  cardTitle: { fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--fp-marino)', marginBottom: 6, lineHeight: 1.3 },
-  cardDesc: { color: 'var(--fp-negro)', fontWeight: 400, lineHeight: 1.55, flex: 1 },
+  cardTag: { fontSize: 11, fontWeight: 800, padding: '4px 10px', borderRadius: 20 },
+  cardTitle: { fontFamily: 'Inter, sans-serif', fontWeight: 700, color: '#376B9E', marginBottom: 6, lineHeight: 1.3 },
+  cardDesc: { color: '#4D6478', fontWeight: 600, lineHeight: 1.55, flex: 1 },
   cardFooter: { display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 10, marginTop: 6 },
-  cardMeta: { fontSize: 12, color: 'var(--fp-negro)', fontWeight: 500 },
+  cardMeta: { fontSize: 12, color: '#4D6478', fontWeight: 700 },
   cardCta: {
     display: 'flex', alignItems: 'center', gap: 6,
-    background: 'var(--fp-electrico-oscuro)', color: 'white',
-    fontWeight: 600, borderRadius: 10,
+    background: '#376B9E', color: 'white',
+    fontWeight: 800, borderRadius: 10,
   },
   footer: {
-    background: 'var(--fp-marino)', padding: '24px 20px',
+    background: '#376B9E', padding: '24px 20px',
     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
     paddingBottom: 'calc(24px + env(safe-area-inset-bottom))',
   },
-  footerLogo: { height: 32, objectFit: 'contain' },
-  footerText: { color: 'rgba(255,255,255,0.7)', fontSize: 11, fontWeight: 400 },
+  footerLogo: { height: 32, objectFit: 'contain', opacity: 0.75 },
+  footerText: { color: 'rgba(255,255,255,0.35)', fontSize: 11, fontWeight: 600 },
 }

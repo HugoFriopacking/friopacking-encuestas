@@ -306,7 +306,7 @@ export default function Encuesta() {
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
           </div>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 20, color: 'var(--color-heading)', marginBottom: 12, fontWeight: 700 }}>Evaluación no encontrada</h2>
+          <h2 style={{ fontFamily: 'Inter, sans-serif', fontSize: 20, color: 'var(--color-heading)', marginBottom: 12, fontWeight: 700 }}>Evaluación no encontrada</h2>
           <button onClick={() => navigate('/')} style={s.btnSecondary} className="encuesta-btn-secondary">← Volver al inicio</button>
         </div>
       </div>
@@ -322,8 +322,8 @@ export default function Encuesta() {
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
             </svg>
           </div>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 20, color: 'var(--color-heading)', marginBottom: 12, fontWeight: 700 }}>Esta evaluación ya no está disponible</h2>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: 14, fontWeight: 500, marginBottom: 20, maxWidth: 320 }}>
+          <h2 style={{ fontFamily: 'Inter, sans-serif', fontSize: 20, color: 'var(--color-heading)', marginBottom: 12, fontWeight: 700 }}>Esta evaluación ya no está disponible</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 14, fontWeight: 600, marginBottom: 20, maxWidth: 320 }}>
             El período para responder "{encuesta.titulo}" ha finalizado.
           </p>
           <button onClick={() => navigate('/')} style={s.btnSecondary} className="encuesta-btn-secondary">← Volver al inicio</button>
@@ -433,7 +433,7 @@ export default function Encuesta() {
           </div>
           <div className="enc-progress">
             <div className="enc-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progreso} aria-label="Progreso de la evaluación">
-              <div className="enc-progress-bar" style={{ transform: `scaleX(${progreso / 100})` }} />
+              <div className="enc-progress-bar" style={{ width: `${progreso}%` }} />
             </div>
             <span className="enc-progress-label">{progreso}%</span>
           </div>
@@ -460,6 +460,7 @@ export default function Encuesta() {
                   ...s.seccionCard,
                   background: completa ? 'var(--color-success-bg)' : 'var(--color-surface)',
                   borderColor: completa ? 'var(--color-success-border)' : 'var(--color-border)',
+                  borderLeftColor: completa ? 'var(--color-success)' : 'var(--color-highlight)',
                 }}>
                   <div style={{
                     ...s.seccionCardIconBox,
@@ -871,7 +872,7 @@ export default function Encuesta() {
         {totalPreguntas > 0 && (
           <div className="enc-progress">
             <div className="enc-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progreso} aria-label="Progreso de la evaluación">
-              <div className="enc-progress-bar" style={{ transform: `scaleX(${progreso / 100})` }} />
+              <div className="enc-progress-bar" style={{ width: `${progreso}%` }} />
             </div>
             <span className="enc-progress-label">
               {tieneAreas && `${encuesta.examen ? 'Nivel' : 'Área'} ${pagina + 1} de ${paginas.length} · `}{progreso}%
@@ -940,11 +941,12 @@ const s = {
   },
   seccionCard: {
     border: '1.5px solid',
-    borderRadius: 16,
+    borderLeft: '4px solid',
+    borderRadius: 20,
     padding: '18px 16px',
     display: 'flex', flexDirection: 'column',
     gap: 10, cursor: 'pointer',
-    fontFamily: 'var(--font-body)',
+    fontFamily: 'Manrope, sans-serif',
     textAlign: 'left',
     boxShadow: 'var(--shadow-card)',
   },
@@ -954,7 +956,7 @@ const s = {
     flexShrink: 0,
   },
   seccionCardTitulo: {
-    fontSize: 13, fontWeight: 700, lineHeight: 1.4, flex: 1,
+    fontSize: 13, fontWeight: 900, lineHeight: 1.4, flex: 1,
   },
   seccionCardFooter: {
     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -968,7 +970,7 @@ const s = {
   },
   modalBox: {
     background: 'var(--color-surface)',
-    borderRadius: '20px 20px 0 0',
+    borderRadius: '18px 18px 0 0',
     width: '100%', maxWidth: 680,
     maxHeight: '92vh',
     display: 'flex', flexDirection: 'column',
@@ -982,14 +984,14 @@ const s = {
     flexShrink: 0,
   },
   modalTitulo: {
-    fontFamily: 'var(--font-heading)', fontSize: 15, fontWeight: 700, color: 'var(--color-heading)',
+    fontFamily: 'Inter, sans-serif', fontSize: 15, fontWeight: 700, color: 'var(--color-heading)',
     flex: 1, lineHeight: 1.3,
   },
   modalClose: {
     background: 'var(--color-bg)', border: 'none', borderRadius: 7,
     width: 44, height: 44, cursor: 'pointer',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    flexShrink: 0, color: 'var(--color-text-muted)', fontFamily: 'var(--font-body)',
+    flexShrink: 0, color: 'var(--color-text-muted)', fontFamily: 'Manrope, sans-serif',
   },
   modalBody: {
     overflowY: 'auto', flex: 1,
@@ -1004,9 +1006,9 @@ const s = {
   },
   modalBtnCerrar: {
     borderRadius: 10,
-    padding: '15px', fontSize: 15, fontWeight: 700,
+    padding: '15px', fontSize: 15, fontWeight: 800,
     width: '100%',
-    fontFamily: 'var(--font-body)', minHeight: 50,
+    fontFamily: 'Manrope, sans-serif', minHeight: 50,
     letterSpacing: '0.01em',
   },
   comboLista: {
@@ -1017,27 +1019,27 @@ const s = {
   },
   comboItem: {
     padding: '10px 12px', borderRadius: 10, cursor: 'pointer',
-    fontSize: 14, fontWeight: 500, color: 'var(--color-text)',
+    fontSize: 14, fontWeight: 600, color: 'var(--color-text)',
   },
   comboItemOtro: {
-    color: 'var(--color-link)', fontWeight: 700, borderTop: '1px solid var(--color-border)', marginTop: 4, paddingTop: 12,
+    color: 'var(--color-link)', fontWeight: 800, borderTop: '1px solid var(--color-border)', marginTop: 4, paddingTop: 12,
   },
   comboVolver: {
     background: 'none', border: 'none', color: 'var(--color-text-muted)', fontWeight: 700,
-    fontSize: 13, fontFamily: 'var(--font-body)', cursor: 'pointer',
+    fontSize: 13, fontFamily: 'Manrope, sans-serif', cursor: 'pointer',
     padding: '10px 2px', minHeight: 44, textDecoration: 'underline',
   },
   btnSubmit: {
     borderRadius: 16,
-    padding: '17px 32px', fontSize: 16, fontWeight: 700,
+    padding: '17px 32px', fontSize: 16, fontWeight: 900,
     width: '100%', marginTop: 8,
-    fontFamily: 'var(--font-body)',
+    fontFamily: 'Manrope, sans-serif',
     minHeight: 54, letterSpacing: '0.01em',
   },
   btnSecondary: {
     borderRadius: 8, padding: '11px 22px',
     fontSize: 14, fontWeight: 700,
-    fontFamily: 'var(--font-body)', minHeight: 44,
+    fontFamily: 'Manrope, sans-serif', minHeight: 44,
   },
   notFound: { textAlign: 'center', padding: '60px 20px' },
   notFoundIcon: { marginBottom: 16, display: 'flex', justifyContent: 'center' },

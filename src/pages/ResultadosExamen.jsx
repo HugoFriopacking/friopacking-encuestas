@@ -148,7 +148,7 @@ export default function ResultadosExamen({ encuesta, s }) {
                         <span style={s.barRank}>#{i + 1}</span>
                         <span style={s.barName}>
                           {f.nombre || 'Sin nombre'}
-                          <span style={{ ...s.barCount, display: 'block', fontWeight: 500 }}>
+                          <span style={{ ...s.barCount, display: 'block', fontWeight: 600 }}>
                             {[f.cargo, f.enviado_en && formatoFecha.format(new Date(f.enviado_en)), textoDuracion(f.duracion_seg)].filter(Boolean).join(' · ')}
                           </span>
                           {(f.intentos > 1 || (f.duracion_seg != null && f.duracion_seg < MIN_RAPIDO * 60)) && (
