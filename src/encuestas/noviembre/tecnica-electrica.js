@@ -1,4 +1,4 @@
-// Evaluación Técnica | Ingeniería Eléctrica en Plantas de Refrigeración. Diagnóstico técnico (17 preguntas de alternativas, niveles básico, intermedio y avanzado).
+// Evaluación Técnica | Ingeniería Eléctrica en Plantas de Refrigeración. Diagnóstico técnico (20 preguntas de alternativas, niveles básico, intermedio y avanzado).
 // La clave de respuestas NO está aquí: vive en la tabla examen_claves de Supabase (sin acceso público)
 // y la calificación la hacen las funciones calificar_respuesta / resultados_examen.
 // Contenido tomado de Evaluacion_Tecnica_Especialidades_Friopacking.html (Ingeniería).
@@ -18,6 +18,16 @@ const encuesta = {
     { id: 'cargo', tipo: 'texto', texto: 'Cargo / Área', requerida: true },
 
     { id: 's1', tipo: 'seccion', texto: "Nivel básico · Control, protecciones y conceptos base", icono: 'ingenieria' },
+    {
+      id: 'p1', tipo: 'alternativa', nivel: "Básico", area: "Control y protección", requerida: true,
+      texto: "En un ciclo Pump-Down (recogida de gas), cuando el termostato abre su contacto al alcanzar la temperatura de consigna, ¿qué componente desenergiza finalmente la bobina del contactor del compresor?",
+      opciones: [
+        "El propio termostato, que corta en el mismo instante la bobina del contactor del compresor y la bobina de la válvula solenoide de líquido.",
+        "El presostato de alta (HP), que abre su contacto porque la presión de descarga sube al cerrarse la válvula solenoide de línea de líquido.",
+        "El presostato de baja (LP): cerrada la solenoide de líquido, el compresor vacía el evaporador y al caer la succión el LP abre la bobina.",
+        "El temporizador de deshielo, que tras un tiempo fijo posterior a la apertura del termostato corta la bobina del contactor y detiene el compresor.",
+      ],
+    },
     {
       id: 'p2', tipo: 'alternativa', nivel: "Básico", area: "Control y protección", requerida: true,
       texto: "¿Cuál es la función de la resistencia de cárter y cómo debe enclavarse respecto al contactor del compresor?",
@@ -121,6 +131,16 @@ const encuesta = {
       ],
     },
     {
+      id: 'p12', tipo: 'alternativa', nivel: "Intermedio", area: "Cálculo de cargas", requerida: true,
+      texto: "El mismo equipo (compresor 28 A, ventiladores de condensador 5 A en total, ventiladores de evaporador 5,4 A en total) pasa a deshielo por gas caliente, con una solenoide de 0,3 A y una resistencia de drenaje de 2 A que solo operan durante el deshielo. ¿Cuál es la corriente máxima simultánea y el factor de simultaneidad?",
+      opciones: [
+        "30,3 A y FS ≈ 0,74: la corriente máxima ocurre en el deshielo, cuando operan el compresor, la solenoide y la resistencia de drenaje.",
+        "40,7 A y FS = 1,00: todas las cargas operan simultáneamente, porque con gas caliente el compresor y los ventiladores no se detienen nunca.",
+        "7,7 A y FS ≈ 0,19: durante el deshielo por gas caliente el compresor se detiene y solo operan la solenoide y la resistencia de drenaje.",
+        "38,4 A y FS ≈ 0,94: el compresor sigue en marcha en el deshielo y paran los ventiladores del evaporador; el máximo es la refrigeración.",
+      ],
+    },
+    {
       id: 'p13', tipo: 'alternativa', nivel: "Intermedio", area: "Control y protección", requerida: true,
       texto: "Se deben proteger los dos ventiladores de 1 kW (1,88 A c/u, 440 VAC) que comparten un mismo contactor. ¿Cuál es la selección correcta con relés térmicos Siemens SIRIUS 3RU21?",
       opciones: [
@@ -150,6 +170,16 @@ const encuesta = {
         "QM1→KM1 a bornes 1-2-3 y QM2→KM2 a bornes 7-8-9 con igual secuencia de fases (L1→1 y 7, L2→2 y 8, L3→3 y 9); KM2 entra ≈1 s después de KM1.",
         "KM1 alimenta los bornes 1-2-3 y KM2 cortocircuita los bornes 7-8-9 entre sí, formando una estrella que se abre al terminar el arranque, como en un estrella-triángulo.",
         "QM1→KM1 y QM2→KM2 alimentan ambos devanados a la vez, y un temporizador desconecta el primer devanado una vez que el motor alcanza su velocidad nominal.",
+      ],
+    },
+    {
+      id: 'p16', tipo: 'alternativa', nivel: "Avanzado", area: "Cálculo de cargas", requerida: true,
+      texto: "Para el equipo con deshielo eléctrico de la pregunta 11 (motores: compresor 28 A, ventiladores 5 A + 5,4 A; resistencias 24 A, no coincidentes), ¿cuál es la corriente de diseño del alimentador según el criterio NEC 430.24 (125 % del motor mayor + resto de cargas simultáneas)?",
+      opciones: [
+        "62,4 A, sumando todas las cargas conectadas sin descontar las que no coinciden.",
+        "38,4 A, porque la corriente de diseño es simplemente la máxima simultánea sin factores.",
+        "78,0 A, aplicando 125 % sobre la suma total de todas las cargas del equipo.",
+        "45,4 A: 1,25 × 28 + 5 + 5,4, mayor que el deshielo (1,25 × 24 = 30 A).",
       ],
     },
     {
