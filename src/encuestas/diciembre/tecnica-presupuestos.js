@@ -1,4 +1,4 @@
-// Evaluación Técnica | Presupuestos. 19 preguntas de alternativas, solo de nivel básico e intermedio,
+// Evaluación Técnica | Presupuestos. 18 preguntas de alternativas, solo de nivel básico e intermedio,
 // tomadas de las evaluaciones técnicas de Refrigeración, Civil y Eléctrica (el comentario de cada pregunta
 // indica su origen). La clave NO está aquí: vive en examen_claves de Supabase (copiada de las de origen).
 const encuesta = {
@@ -97,16 +97,6 @@ const encuesta = {
         "Tubería de fierro galvanizado roscada.",
         "Tubería PVC para desagüe (PVC-SAP).",
         "Tubería de acero estructural.",
-      ],
-    },
-    {
-      id: 'p9', tipo: 'alternativa', nivel: "Básico", area: "Obras civiles", requerida: true,  // tecnica-civil p4
-      texto: "En muros y losas, la junta que separa completamente la sección (con corte del acero), obligatoria en cambios de altura o profundidad, se denomina:",
-      opciones: [
-        "Junta de contracción (JC)",
-        "Junta de construcción (CJ)",
-        "Junta de dilatación (JD)",
-        "Junta de aislamiento de equipos",
       ],
     },
     {
