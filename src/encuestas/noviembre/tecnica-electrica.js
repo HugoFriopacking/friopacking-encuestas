@@ -81,6 +81,16 @@ const encuesta = {
 
     { id: 's2', tipo: 'seccion', texto: "Nivel intermedio · Cálculo de cargas, simultaneidad y selección de protecciones", icono: 'ingenieria' },
     {
+      id: 'p8', tipo: 'alternativa', nivel: "Intermedio", area: "Arranque y variadores", requerida: true,
+      texto: "Para estimar la corriente real de un compresor en un punto de trabajo y ajustar las protecciones sin disparos en falso, ¿qué información del fabricante se debe consultar?",
+      opciones: [
+        "Solo la corriente nominal de la placa del motor (RLA). Las condiciones del ciclo no afectan la corriente, así que el relé térmico se ajusta al 125 % de ese valor.",
+        "La capacidad frigorífica nominal en kW. La corriente se obtiene dividiendo esa capacidad entre la tensión de red, sin necesidad de revisar las presiones de trabajo.",
+        "El diagrama presión-entalpía del refrigerante. Con él se calcula el trabajo de compresión y se deduce el ajuste de protecciones, sin recurrir a datos del fabricante.",
+        "Los polinomios de rendimiento (corriente y potencia según Te y Tc) dentro de la envolvente, y ajustar las protecciones con referencia a la MCC/RLA.",
+      ],
+    },
+    {
       id: 'p9', tipo: 'alternativa', nivel: "Intermedio", area: "Cálculo de cargas", requerida: true,
       texto: "Un evaporador tiene 9 resistencias monofásicas de 220 VAC / 1 500 W y se alimentará desde una red de 440 VAC 3F + PE. Ninguna resistencia debe superar su tensión nominal y la carga debe quedar balanceada. ¿Qué afirmación es correcta?",
       opciones: [
@@ -108,16 +118,6 @@ const encuesta = {
         "38,4 A y FS ≈ 0,62: en deshielo paran compresor y ventiladores, así que las resistencias (24 A) no coinciden con la refrigeración.",
         "52,4 A y FS ≈ 0,84: durante el deshielo siguen operando el compresor y las resistencias, y solo se apagan los ventiladores del evaporador.",
         "24,0 A y FS ≈ 0,38: la mayor carga de la instalación son las resistencias, y por eso definen la corriente del alimentador principal.",
-      ],
-    },
-    {
-      id: 'p12', tipo: 'alternativa', nivel: "Intermedio", area: "Cálculo de cargas", requerida: true,
-      texto: "El mismo equipo (compresor 28 A, ventiladores de condensador 5 A en total, ventiladores de evaporador 5,4 A en total) pasa a deshielo por gas caliente, con una solenoide de 0,3 A y una resistencia de drenaje de 2 A que solo operan durante el deshielo. ¿Cuál es la corriente máxima simultánea y el factor de simultaneidad?",
-      opciones: [
-        "30,3 A y FS ≈ 0,74: la corriente máxima ocurre en el deshielo, cuando operan el compresor, la solenoide y la resistencia de drenaje.",
-        "40,7 A y FS = 1,00: todas las cargas operan simultáneamente, porque con gas caliente el compresor y los ventiladores no se detienen nunca.",
-        "7,7 A y FS ≈ 0,19: durante el deshielo por gas caliente el compresor se detiene y solo operan la solenoide y la resistencia de drenaje.",
-        "38,4 A y FS ≈ 0,94: el compresor sigue en marcha en el deshielo y paran los ventiladores del evaporador; el máximo es la refrigeración.",
       ],
     },
     {
