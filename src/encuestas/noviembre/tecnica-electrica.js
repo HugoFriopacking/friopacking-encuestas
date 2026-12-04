@@ -153,13 +153,13 @@ const encuesta = {
       ],
     },
     {
-      id: 'p16', tipo: 'alternativa', nivel: "Avanzado", area: "Cálculo de cargas", requerida: true,
-      texto: "Para una unidad condensadora con deshielo eléctrico (motores: compresor 28 A, ventiladores 5 A + 5,4 A; resistencias 24 A, no coincidentes), ¿cuál es la corriente de diseño del alimentador según el criterio NEC 430.24 (125 % del motor mayor + resto de cargas simultáneas)?",
+      id: 'p17', tipo: 'alternativa', nivel: "Avanzado", area: "Arranque y variadores", requerida: true,
+      texto: "¿Cuáles son tres consideraciones críticas al instalar un VFD para modular un compresor semihermético entre 30 y 60 Hz?",
       opciones: [
-        "62,4 A, sumando todas las cargas conectadas sin descontar las que no coinciden.",
-        "38,4 A, porque la corriente de diseño es simplemente la máxima simultánea sin factores.",
-        "78,0 A, aplicando 125 % sobre la suma total de todas las cargas del equipo.",
-        "45,4 A: 1,25 × 28 + 5 + 5,4, mayor que el deshielo (1,25 × 24 = 30 A).",
+        "Limitar la frecuencia mínima y máxima según el fabricante (lubricación y enfriamiento), usar filtro dV/dt y cable apantallado si la distancia lo exige, y mantener activa la protección PTC.",
+        "Retirar la protección PTC del motor porque el VFD ya protege por sobrecorriente, eliminar la resistencia de cárter porque el variador calienta el devanado, y programar la frecuencia mínima en 5 Hz.",
+        "Instalar un contactor entre el VFD y el motor que abra bajo carga en cada parada, configurar el arranque directo a 60 Hz sin rampa, y conectar el blindaje del cable a tierra solo en el lado del motor.",
+        "Programar control vectorial sin encoder con frecuencia mínima de 10 Hz, desactivar el presostato de aceite porque el VFD regula el par, y usar cable sin apantallar para reducir costos.",
       ],
     },
     {
