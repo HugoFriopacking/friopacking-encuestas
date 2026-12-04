@@ -43,6 +43,7 @@ import grupoCapitalHumanoNoviembre from './noviembre/grupo-capital-humano-noviem
 import tecnicaRefrigeracion from './noviembre/tecnica-refrigeracion.js'
 import tecnicaCivil from './noviembre/tecnica-civil.js'
 import tecnicaElectrica from './noviembre/tecnica-electrica.js'
+import tecnicaPresupuestos from './diciembre/tecnica-presupuestos.js'
 
 // Para activar/desactivar una encuesta cambia activa: true/false en su archivo
 const encuestas = [
@@ -91,6 +92,7 @@ const encuestas = [
   tecnicaRefrigeracion,
   tecnicaCivil,
   tecnicaElectrica,
+  tecnicaPresupuestos,
 ]
 
 // Solo exporta las activas para mostrar en la home
