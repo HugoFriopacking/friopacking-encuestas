@@ -84,7 +84,7 @@ const encuesta = {
       opciones: [
         "El presostato reduce la velocidad del compresor a la mitad hasta que la presión de aceite se recupera, sin abrir el circuito de mando.",
         "El presostato activa solo una alarma visual; el compresor sigue operando y el rearme se produce solo cuando la presión se normaliza.",
-        "Abre la cadena de seguridad, el compresor se detiene y queda bloqueado; el rearme es manual tras corregir la causa.",
+        "Abre la cadena de seguridad, el compresor se detiene y queda bloqueado; el rearme es manual, para obligar a revisar y corregir la causa.",
         "El presostato energiza la resistencia de cárter y reinicia el temporizador, repitiendo el ciclo de arranque hasta tres veces de forma automática.",
       ],
     },
@@ -104,7 +104,7 @@ const encuesta = {
       id: 'p9', tipo: 'alternativa', nivel: "Intermedio", area: "Cálculo de cargas", requerida: true,
       texto: "Un evaporador tiene 9 resistencias monofásicas de 220 VAC / 1 500 W y se alimentará desde una red de 440 VAC 3F + PE. Ninguna resistencia debe superar su tensión nominal y la carga debe quedar balanceada. ¿Qué afirmación es correcta?",
       opciones: [
-        "Triángulo con 3 en serie por rama: cada una queda a ≈147 V (bajo su nominal), la carga se balancea y el banco entrega ≈6 kW en vez de 13,5 kW.",
+        "Triángulo con 3 en serie por rama: cada una queda a ≈147 V (bajo su nominal de 220 V), la carga queda balanceada y el banco entrega ≈6 kW en vez de 13,5 kW.",
         "Estrella con 3 resistencias en paralelo por fase: como 440/√3 = 220 V, cada resistencia trabaja a su tensión nominal con balance perfecto y el banco entrega 13,5 kW.",
         "Triángulo con 3 resistencias en paralelo por rama: cada una recibe 440 V y entrega su potencia nominal de 1 500 W, con balance perfecto entre las tres fases.",
         "Estrella con 3 resistencias en serie por fase: la tensión de fase se reparte entre las tres y cada resistencia queda exactamente a 220 V con balance perfecto.",
@@ -156,7 +156,7 @@ const encuesta = {
       opciones: [
         "Ambas ramas llevan 96 A; QM1 y QM2 se ajustan a 96 A, porque cada devanado debe soportar la corriente total del motor durante la marcha.",
         "Ambas ramas llevan 48 A; QM1 y QM2 se ajustan a 48 A, porque el Part-Winding siempre reparte la corriente en partes iguales entre devanados.",
-        "Rama 1 ≈ 31,7 A y rama 2 ≈ 63,4 A; cada guardamotor se ajusta a la corriente de su devanado (QM1 ≈ 32 A, QM2 ≈ 63 A).",
+        "Rama 1 ≈ 31,7 A y rama 2 ≈ 63,4 A (33 % y 66 % de 96 A); cada guardamotor se ajusta a la corriente de su devanado (QM1 ≈ 32 A, QM2 ≈ 63 A).",
         "Rama 1 ≈ 39,6 A y rama 2 ≈ 79,2 A; los guardamotores se ajustan al 125 % de la corriente de cada rama para soportar el arranque.",
       ],
     },
@@ -167,7 +167,7 @@ const encuesta = {
       texto: "En el circuito de fuerza de un arranque Part-Winding (KM1, KM2, QM1, QM2; bornes 1-2-3 y 7-8-9), ¿cuál es el conexionado correcto?",
       opciones: [
         "QM1→KM1 a bornes 1-2-3 y QM2→KM2 a bornes 7-8-9 con dos fases invertidas en KM2, para compensar el desfase magnético del segundo devanado.",
-        "QM1→KM1 a 1-2-3 y QM2→KM2 a 7-8-9 con igual secuencia de fases (L1→1 y 7, L2→2 y 8, L3→3 y 9); KM2 entra ≈1 s después de KM1.",
+        "QM1→KM1 a bornes 1-2-3 y QM2→KM2 a bornes 7-8-9 con igual secuencia de fases (L1→1 y 7, L2→2 y 8, L3→3 y 9); KM2 entra ≈1 s después de KM1.",
         "KM1 alimenta los bornes 1-2-3 y KM2 cortocircuita los bornes 7-8-9 entre sí, formando una estrella que se abre al terminar el arranque, como en un estrella-triángulo.",
         "QM1→KM1 y QM2→KM2 alimentan ambos devanados a la vez, y un temporizador desconecta el primer devanado una vez que el motor alcanza su velocidad nominal.",
       ],
@@ -207,7 +207,7 @@ const encuesta = {
       texto: "Si un técnico conecta las 9 resistencias de 220 V / 1 500 W en estrella, con 3 en paralelo por fase, en la red de 440 V, ¿qué tensión y potencia tendrá cada resistencia y cuál es la consecuencia?",
       opciones: [
         "220 V y 1 500 W por resistencia, con I_L ≈ 17,7 A: es la conexión ideal, porque la tensión de fase coincide con la nominal de la resistencia.",
-        "≈254 V y ≈2 000 W por resistencia (+33 %), 18 kW en total con I_L ≈ 23,6 A: sobrecarga térmica que acorta su vida útil.",
+        "≈254 V y ≈2 000 W por resistencia (+33 %), 18 kW en total con I_L ≈ 23,6 A: es una sobrecarga térmica que acorta la vida útil de las resistencias.",
         "≈147 V y ≈667 W por resistencia, 6 kW en total con I_L ≈ 7,9 A: subcarga que alarga los deshielos, aunque sin riesgo para las resistencias.",
         "440 V y ≈6 000 W por resistencia, 54 kW en total con I_L ≈ 71 A: actúa de inmediato la protección del circuito por cortocircuito.",
       ],
