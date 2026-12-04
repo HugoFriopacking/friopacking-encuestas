@@ -1,4 +1,4 @@
-// Evaluación Técnica | Ingeniería Eléctrica en Plantas de Refrigeración. Diagnóstico técnico (20 preguntas de alternativas, niveles básico, intermedio y avanzado).
+// Evaluación Técnica | Ingeniería Eléctrica en Plantas de Refrigeración. Diagnóstico técnico (17 preguntas de alternativas, niveles básico, intermedio y avanzado).
 // La clave de respuestas NO está aquí: vive en la tabla examen_claves de Supabase (sin acceso público)
 // y la calificación la hacen las funciones calificar_respuesta / resultados_examen.
 // Contenido tomado de Evaluacion_Tecnica_Especialidades_Friopacking.html (Ingeniería).
@@ -18,16 +18,6 @@ const encuesta = {
     { id: 'cargo', tipo: 'texto', texto: 'Cargo / Área', requerida: true },
 
     { id: 's1', tipo: 'seccion', texto: "Nivel básico · Control, protecciones y conceptos base", icono: 'ingenieria' },
-    {
-      id: 'p1', tipo: 'alternativa', nivel: "Básico", area: "Control y protección", requerida: true,
-      texto: "En un ciclo Pump-Down (recogida de gas), cuando el termostato abre su contacto al alcanzar la temperatura de consigna, ¿qué componente desenergiza finalmente la bobina del contactor del compresor?",
-      opciones: [
-        "El propio termostato, que corta en el mismo instante la bobina del contactor del compresor y la bobina de la válvula solenoide de líquido.",
-        "El presostato de alta (HP), que abre su contacto porque la presión de descarga sube al cerrarse la válvula solenoide de línea de líquido.",
-        "El presostato de baja (LP): cerrada la solenoide de líquido, el compresor vacía el evaporador y al caer la succión el LP abre la bobina.",
-        "El temporizador de deshielo, que tras un tiempo fijo posterior a la apertura del termostato corta la bobina del contactor y detiene el compresor.",
-      ],
-    },
     {
       id: 'p2', tipo: 'alternativa', nivel: "Básico", area: "Control y protección", requerida: true,
       texto: "¿Cuál es la función de la resistencia de cárter y cómo debe enclavarse respecto al contactor del compresor?",
@@ -90,16 +80,6 @@ const encuesta = {
     },
 
     { id: 's2', tipo: 'seccion', texto: "Nivel intermedio · Cálculo de cargas, simultaneidad y selección de protecciones", icono: 'ingenieria' },
-    {
-      id: 'p8', tipo: 'alternativa', nivel: "Intermedio", area: "Arranque y variadores", requerida: true,
-      texto: "Para estimar la corriente real de un compresor en un punto de trabajo y ajustar las protecciones sin disparos en falso, ¿qué información del fabricante se debe consultar?",
-      opciones: [
-        "Solo la corriente nominal de la placa del motor (RLA). Las condiciones del ciclo no afectan la corriente, así que el relé térmico se ajusta al 125 % de ese valor.",
-        "La capacidad frigorífica nominal en kW. La corriente se obtiene dividiendo esa capacidad entre la tensión de red, sin necesidad de revisar las presiones de trabajo.",
-        "El diagrama presión-entalpía del refrigerante. Con él se calcula el trabajo de compresión y se deduce el ajuste de protecciones, sin recurrir a datos del fabricante.",
-        "Los polinomios de rendimiento (corriente y potencia según Te y Tc) dentro de la envolvente, y ajustar las protecciones con referencia a la MCC/RLA.",
-      ],
-    },
     {
       id: 'p9', tipo: 'alternativa', nivel: "Intermedio", area: "Cálculo de cargas", requerida: true,
       texto: "Un evaporador tiene 9 resistencias monofásicas de 220 VAC / 1 500 W y se alimentará desde una red de 440 VAC 3F + PE. Ninguna resistencia debe superar su tensión nominal y la carga debe quedar balanceada. ¿Qué afirmación es correcta?",
@@ -174,22 +154,12 @@ const encuesta = {
     },
     {
       id: 'p16', tipo: 'alternativa', nivel: "Avanzado", area: "Cálculo de cargas", requerida: true,
-      texto: "Para el equipo con deshielo eléctrico de la pregunta 11 (motores: compresor 28 A, ventiladores 5 A + 5,4 A; resistencias 24 A, no coincidentes), ¿cuál es la corriente de diseño del alimentador según el criterio NEC 430.24 (125 % del motor mayor + resto de cargas simultáneas)?",
+      texto: "Para una unidad condensadora con deshielo eléctrico (motores: compresor 28 A, ventiladores 5 A + 5,4 A; resistencias 24 A, no coincidentes), ¿cuál es la corriente de diseño del alimentador según el criterio NEC 430.24 (125 % del motor mayor + resto de cargas simultáneas)?",
       opciones: [
         "62,4 A, sumando todas las cargas conectadas sin descontar las que no coinciden.",
         "38,4 A, porque la corriente de diseño es simplemente la máxima simultánea sin factores.",
         "78,0 A, aplicando 125 % sobre la suma total de todas las cargas del equipo.",
         "45,4 A: 1,25 × 28 + 5 + 5,4, mayor que el deshielo (1,25 × 24 = 30 A).",
-      ],
-    },
-    {
-      id: 'p17', tipo: 'alternativa', nivel: "Avanzado", area: "Arranque y variadores", requerida: true,
-      texto: "¿Cuáles son tres consideraciones críticas al instalar un VFD para modular un compresor semihermético entre 30 y 60 Hz?",
-      opciones: [
-        "Limitar la frecuencia mínima y máxima según el fabricante (lubricación y enfriamiento), usar filtro dV/dt y cable apantallado si la distancia lo exige, y mantener activa la protección PTC.",
-        "Retirar la protección PTC del motor porque el VFD ya protege por sobrecorriente, eliminar la resistencia de cárter porque el variador calienta el devanado, y programar la frecuencia mínima en 5 Hz.",
-        "Instalar un contactor entre el VFD y el motor que abra bajo carga en cada parada, configurar el arranque directo a 60 Hz sin rampa, y conectar el blindaje del cable a tierra solo en el lado del motor.",
-        "Programar control vectorial sin encoder con frecuencia mínima de 10 Hz, desactivar el presostato de aceite porque el VFD regula el par, y usar cable sin apantallar para reducir costos.",
       ],
     },
     {

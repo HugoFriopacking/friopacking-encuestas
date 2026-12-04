@@ -1,4 +1,4 @@
-// Evaluación Técnica | Refrigeración Industrial. Diagnóstico técnico (20 preguntas de alternativas, niveles básico, intermedio y avanzado).
+// Evaluación Técnica | Refrigeración Industrial. Diagnóstico técnico (17 preguntas de alternativas, niveles básico, intermedio y avanzado).
 // La clave de respuestas NO está aquí: vive en la tabla examen_claves de Supabase (sin acceso público)
 // y la calificación la hacen las funciones calificar_respuesta / resultados_examen.
 // Contenido tomado de Evaluacion_Tecnica_Especialidades_Friopacking.html (Ingeniería).
@@ -78,16 +78,6 @@ const encuesta = {
         "La de congelación opera entre 0 y 5 °C con humedad controlada y la de conservación entre −18 y −40 °C con deshielo por aire natural; la diferencia de diseño está únicamente en el tipo de puertas y cortinas de aire.",
       ],
     },
-    {
-      id: 'p7', tipo: 'alternativa', nivel: "Básico", area: "Refrigeración", requerida: true,
-      texto: "¿Cuál es la diferencia operativa principal y la ventaja técnica de una válvula de expansión electrónica (EEV) frente a una válvula de expansión termostática (TEV) convencional en sistemas de refrigeración industrial?",
-      opciones: [
-        "La TEV usa un motor paso a paso gobernado por un controlador con sensores de presión y temperatura, y logra un control preciso del sobrecalentamiento incluso a carga parcial; la EEV es mecánica (bulbo y diafragma) y responde con más histéresis.",
-        "La EEV regula la presión de condensación y la TEV el sobrecalentamiento; por eso la EEV se instala en la línea de descarga y la TEV a la entrada del evaporador, y en sistemas industriales suelen trabajar juntas en el mismo circuito.",
-        "Ambas regulan el sobrecalentamiento con el mismo principio de bulbo y diafragma; la EEV solo incorpora una solenoide de cierre, por lo que su ventaja principal es evitar la migración de refrigerante durante las paradas.",
-        "La EEV usa un motor paso a paso gobernado por un controlador con sensores de presión y temperatura, y logra un control preciso del sobrecalentamiento incluso a carga parcial; la TEV es mecánica (bulbo y diafragma) y responde con más histéresis.",
-      ],
-    },
 
     { id: 's2', tipo: 'seccion', texto: "Nivel intermedio · Selección de equipos, cargas térmicas y operación", icono: 'ingenieria' },
     {
@@ -98,16 +88,6 @@ const encuesta = {
         "Transmisión por paredes, techo y piso; carga del producto (sensible, latente de congelación y respiración si aplica); infiltración por puertas; personas; y equipos internos (ventiladores, iluminación, montacargas), más un factor de seguridad.",
         "Solo la transmisión por la envolvente y la carga del producto; las personas, los equipos y las infiltraciones se cubren con el factor de seguridad, porque en conjunto representan menos del 2 % de la carga total de cualquier cámara.",
         "El volumen interior de la cámara multiplicado por un ratio de kW/m³ según la temperatura de régimen, más la potencia de los equipos existentes; el detalle por componentes solo se justifica en cámaras de congelación.",
-      ],
-    },
-    {
-      id: 'p9', tipo: 'alternativa', nivel: "Intermedio", area: "Refrigeración", requerida: true,
-      texto: "Una cámara frigorífica no alcanza la temperatura de diseño. Describa una secuencia de diagnóstico que permita distinguir fallas de refrigeración, control, aislamiento y operación.",
-      opciones: [
-        "Agregar refrigerante hasta normalizar la presión de succión; si la cámara sigue sin enfriar, reemplazar la válvula de expansión y luego el compresor, porque la causa casi siempre es una fuga o un equipo desgastado por el uso.",
-        "Cambiar primero los sensores de temperatura y el controlador, porque son la causa más frecuente; si persiste, revisar el aislamiento con termografía y, solo al final, medir presiones y sobrecalentamiento del circuito frigorífico y la carga de refrigerante.",
-        "Revisar primero control y operación (setpoints, ventiladores, deshielos, apertura de la válvula de expansión); luego el circuito (presiones, sobrecalentamiento, carga de refrigerante); y al final aislamiento, puertas, sellos y uso de la cámara.",
-        "Medir el aislamiento eléctrico de los devanados del compresor, verificar el caudal de agua de la torre y reprogramar el PLC; si la falla persiste, vaciar el recibidor de líquido para comprobar la carga real de refrigerante.",
       ],
     },
     {
@@ -200,16 +180,6 @@ const encuesta = {
         "Subir la presión de condensación reduciendo los ventiladores del condensador y llevar el compresor al 100 % de velocidad, para que el exceso de líquido termine de evaporarse en la línea de succión antes de llegar al cárter.",
         "Detener el compresor; revisar la posición, fijación y aislamiento del bulbo de la TEV o la configuración de la EEV, los ventiladores y el flujo de aire del evaporador; luego reajustar el sobrecalentamiento (≈5–7 K) y verificar el acumulador de succión.",
         "Cambiar el aceite del compresor por uno de mayor viscosidad para amortiguar los golpes y desactivar las resistencias de deshielo, ya que la escarcha en la línea de succión se debe a ciclos de deshielo demasiado largos.",
-      ],
-    },
-    {
-      id: 'p19', tipo: 'alternativa', nivel: "Avanzado", area: "Refrigeración", requerida: true,
-      texto: "En su experiencia, ¿cuál sería el procedimiento técnico correcto para la puesta en marcha de un sistema de refrigeración y aceptación de las instalaciones?",
-      opciones: [
-        "1) Vacío profundo (< 500 micrones en freón). 2) Barrido y prueba de presión con nitrógeno. 3) Carga de refrigerante por el recibidor con los compresores en marcha. 4) Inspección mecánica, sentido de giro y calibración de protecciones. 5) Entrega de protocolos y as-built.",
-        "1) Inspección general de la instalación. 2) Prueba de presión con aire comprimido del taller en todo el circuito. 3) Vacío con los manómetros de refrigeración. 4) Carga de refrigerante en fase vapor por la succión. 5) Arranque y registro de presiones y amperajes.",
-        "1) Torque de borneras y continuidad de motores. 2) Vacío de 1 hora con bomba de 6 CFM. 3) Carga de refrigerante hasta ¾ del visor del recibidor. 4) Prueba de fugas con la presión del propio refrigerante. 5) Aceptación si la cámara llega al setpoint.",
-        "1) Inspección mecánica y eléctrica, y calibración de protecciones. 2) Barrido y prueba de presión con nitrógeno, y vacío profundo (< 500 micrones en freón). 3) Carga de aceite y refrigerante. 4) Arranque gradual midiendo presiones, SH, SC y amperajes. 5) Aceptación con protocolos y as-built.",
       ],
     },
     {

@@ -1,4 +1,4 @@
-// Evaluación Técnica | Obras Civiles, Sanitarias y Estructuras Metálicas. Diagnóstico técnico (20 preguntas de alternativas, niveles básico, intermedio y avanzado).
+// Evaluación Técnica | Obras Civiles, Sanitarias y Estructuras Metálicas. Diagnóstico técnico (17 preguntas de alternativas, niveles básico, intermedio y avanzado).
 // La clave de respuestas NO está aquí: vive en la tabla examen_claves de Supabase (sin acceso público)
 // y la calificación la hacen las funciones calificar_respuesta / resultados_examen.
 // Contenido tomado de Evaluacion_Tecnica_Especialidades_Friopacking.html (Ingeniería).
@@ -18,16 +18,6 @@ const encuesta = {
     { id: 'cargo', tipo: 'texto', texto: 'Cargo / Área', requerida: true },
 
     { id: 's1', tipo: 'seccion', texto: "Nivel básico · Preguntas 1–7", icono: 'ingenieria' },
-    {
-      id: 'p1', tipo: 'alternativa', nivel: "Básico", area: "Civil", requerida: true,
-      texto: "Según la NTE E.060, ¿cuál es el recubrimiento mínimo del refuerzo en concreto vaciado contra el suelo y permanentemente expuesto a él (zapatas)?",
-      opciones: [
-        "20 mm",
-        "40 mm",
-        "50 mm",
-        "70 mm",
-      ],
-    },
     {
       id: 'p2', tipo: 'alternativa', nivel: "Básico", area: "Sanitarias", requerida: true,
       texto: "¿Qué material se utiliza comúnmente en las instalaciones de evacuación de aguas pluviales de una edificación?",
@@ -131,16 +121,6 @@ const encuesta = {
       ],
     },
     {
-      id: 'p12', tipo: 'alternativa', nivel: "Intermedio", area: "Sanitarias", requerida: true,
-      texto: "En el test de percolación (IS.020), un terreno con tiempo de descenso de 1 cm en 3 minutos se clasifica como:",
-      opciones: [
-        "Rápido",
-        "Medio",
-        "Lento",
-        "No apto para infiltración",
-      ],
-    },
-    {
       id: 'p13', tipo: 'alternativa', nivel: "Intermedio", area: "Civil", requerida: true,
       texto: "En losas industriales sobre terreno reforzadas con fibra de acero (tipo Dramix, como en Virú y CIP Bernales), ¿qué parámetro debe especificarse para garantizar el desempeño de la fibra?",
       opciones: [
@@ -162,16 +142,6 @@ const encuesta = {
     },
 
     { id: 's3', tipo: 'seccion', texto: "Nivel avanzado · Preguntas 15–20", icono: 'ingenieria' },
-    {
-      id: 'p15', tipo: 'alternativa', nivel: "Avanzado", area: "Civil", requerida: true,
-      texto: "En una zapata con excentricidad e > L/6 (caso de la zapata Z-07 de Virú), la presión máxima de contacto con distribución triangular es:",
-      opciones: [
-        "qmax = P/(B·L) · (1 + 6e/L)",
-        "qmax = P/(B·L)",
-        "qmax = 2P / [3B·(L/2 − e)]",
-        "qmax = 4P / [3B·(L − 2e)]",
-      ],
-    },
     {
       id: 'p16', tipo: 'alternativa', nivel: "Avanzado", area: "Estructuras metálicas", requerida: true,
       texto: "En la nave del Módulo A3 de Virú (OMF en X con Ω₀ = 3 y OCBF en Y con Ω₀ = 2), las combinaciones con sobrerresistencia (COM-Ω) deben aplicarse:",
